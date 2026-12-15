@@ -45,6 +45,26 @@ public class Projecteunitex {
         }
 
         @SubscribeEvent
+        public static void onConfigReload(ModConfigEvent.Reloading event) {
+            if (event.getConfig().getType() != net.neoforged.fml.config.ModConfig.Type.CLIENT) return;
+            Minecraft.getInstance().execute(() ->
+                    Minecraft.getInstance().reloadResourcePacks()
+            );
+        }
+
+        @SubscribeEvent
+        public static void onAddPackFinders(AddPackFindersEvent event) {
+            event.addPackFinders(
+                    ResourceLocation.fromNamespaceAndPath(MODID, "chineseunitspack"),
+                    PackType.CLIENT_RESOURCES,
+                    Component.literal("ProjectE Unit EX 内置中文单位资源包"),
+                    PackSource.BUILT_IN,
+                    false,
+                    Pack.Position.TOP
+            );
+        }
+
+        @SubscribeEvent
         public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
             event.registerReloadListener(new UnitResourceReloader());
         }
