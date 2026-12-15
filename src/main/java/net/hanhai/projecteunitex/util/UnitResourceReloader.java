@@ -55,7 +55,7 @@ public class UnitResourceReloader extends SimplePreparableReloadListener<Map<Int
         if (!loadedFromExternal) {
             if (ModConfig.unit_system == 3) {
                 try (InputStreamReader reader = new InputStreamReader(
-                        Objects.requireNonNull(UnitResourceReloader.class.getResourceAsStream("/assets/" + Projecteunitex.MODID + "/units/default_units.json")))) {
+                        Objects.requireNonNull(UnitResourceReloader.class.getResourceAsStream("/assets/" + Projecteunitex.MODID + "/units/default_units.json")), StandardCharsets.UTF_8)) {
                     Map<Integer, String> builtinMap = GSON.fromJson(reader, MAP_TYPE);
                     if (builtinMap != null) {
                         mergedMap.putAll(builtinMap);
@@ -69,7 +69,7 @@ public class UnitResourceReloader extends SimplePreparableReloadListener<Map<Int
         }
 
         for (Map.Entry<ResourceLocation, Resource> entry : externalResources.entrySet()) {
-            try (InputStreamReader reader = new InputStreamReader(entry.getValue().open())) {
+            try (InputStreamReader reader = new InputStreamReader(entry.getValue().open(), StandardCharsets.UTF_8)) {
                 Map<Integer,String> externalMap = parseUnitFile(reader,entry.getKey().toDebugFileName(),ModConfig.unit_system);
                 if (externalMap == null) {
                     throw new Exception(entry.getKey().toDebugFileName() + "解析失败或不适用于当前进制，已自动略过。");
