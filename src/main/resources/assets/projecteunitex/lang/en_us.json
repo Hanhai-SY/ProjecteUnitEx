@@ -1,0 +1,10 @@
+{
+  "format.emc.bigunit": "%1$sE%2$s",
+  "projecteunitex.configuration.MinimumUnitDisplayThreshold": "Minimum unit display threshold",
+  "projecteunitex.configuration.UnitSystem": "Unit System",
+  "projecteunitex.configuration.title": "Projecte unit EX Configuration Menu",
+  "projecteunitex.configuration.section.projecteunitex.client.toml": "Client (client.toml)",
+  "projecteunitex.configuration.section.projecteunitex.client.toml.title": "Projecte unit EX Configuration Menu",
+  "projecteunitex.configuration.UnitSystem.tooltip": "How many digits carry over between units, for example, the default thousand system carries over every three digits.\nRange: 1 ~ 255",
+  "projecteunitex.configuration.MinimumUnitDisplayThreshold.tooltip": "If the EMC is less than this value, it won't be displayed with units.\nRange: 1 ~ 9,223,372,036,854,775,807"
+}
