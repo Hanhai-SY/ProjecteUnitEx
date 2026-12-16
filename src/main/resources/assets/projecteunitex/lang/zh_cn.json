@@ -5,6 +5,6 @@
   "projecteunitex.configuration.title": "等价交换单位拓展配置页面",
   "projecteunitex.configuration.section.projecteunitex.client.toml": "客户端 (client.toml)",
   "projecteunitex.configuration.section.projecteunitex.client.toml.title": "等价交换单位拓展配置页面",
-  "projecteunitex.configuration.UnitSystem.tooltip": "单位之间多少位一进，例如默认的千进制就是三位一进\n范围：1 ~ 255",
+  "projecteunitex.configuration.UnitSystem.tooltip": "单位之间多少位一进，例如默认的千进制就是三位一进\n范围：1 ~ 32",
   "projecteunitex.configuration.MinimumUnitDisplayThreshold.tooltip": "EMC小于这个值将不会用单位显示\n范围：1 ~ 9,223,372,036,854,775,807"
 }

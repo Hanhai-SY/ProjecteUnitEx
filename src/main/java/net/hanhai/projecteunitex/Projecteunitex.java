@@ -3,18 +3,26 @@ package net.hanhai.projecteunitex;
 import com.mojang.logging.LogUtils;
 import net.hanhai.projecteunitex.config.ModConfig;
 import net.hanhai.projecteunitex.util.UnitResourceReloader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
@@ -42,6 +50,26 @@ public class Projecteunitex {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
 
+        }
+
+        @SubscribeEvent
+        public static void onConfigReload(ModConfigEvent.Reloading event) {
+            if (event.getConfig().getType() != net.neoforged.fml.config.ModConfig.Type.CLIENT) return;
+            Minecraft.getInstance().execute(() ->
+                    Minecraft.getInstance().reloadResourcePacks()
+            );
+        }
+
+        @SubscribeEvent
+        public static void onAddPackFinders(AddPackFindersEvent event) {
+            event.addPackFinders(
+                    ResourceLocation.fromNamespaceAndPath(MODID, "chineseunitspack"),
+                    PackType.CLIENT_RESOURCES,
+                    Component.literal("ProjectE Unit EX 内置中文单位资源包"),
+                    PackSource.BUILT_IN,
+                    false,
+                    Pack.Position.TOP
+            );
         }
 
         @SubscribeEvent

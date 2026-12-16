@@ -1,7 +1,8 @@
 package net.hanhai.projecteunitex.mixin;
 
-import moze_intel.projecte.utils.TransmutationEMCFormatter;
+import moze_intel.projecte.utils.EMCHelper;
 import net.hanhai.projecteunitex.util.FormatHelper;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-@Mixin(TransmutationEMCFormatter.class)
-public class ProjecteMixin {
-    @Inject(method = "formatEMC",at = @At("HEAD"), cancellable = true)
-    private static void formatEMC(Number emc, CallbackInfoReturnable<Component> cir) {
+@Mixin(EMCHelper.class)
+public class EMCHelperMixin {
+    @Inject(method = "formatEmc(Ljava/lang/Number;)Ljava/lang/String;",at = @At("HEAD"), cancellable = true)
+    private static void formatEMC(Number emc, CallbackInfoReturnable<String> cir) {
         if (emc == null) {
             return;
         }
@@ -28,9 +29,10 @@ public class ProjecteMixin {
             }
         }
 
-        Component custom = FormatHelper.formatEMCComponent(value);
-        if (custom != null) {
+        String custom = FormatHelper.formatEMC(value);
+        if (custom != null && !Screen.hasShiftDown()) {
             cir.setReturnValue(custom);
+            cir.cancel();
         }
     }
 }

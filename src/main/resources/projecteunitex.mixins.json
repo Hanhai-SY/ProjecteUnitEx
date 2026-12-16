@@ -5,7 +5,8 @@
   "plugin": "net.hanhai.projecteunitex.mixin.PUEMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ProjecteMixin",
+    "EMCHelperMixin",
+    "TransmutationEMCFormatterMixin",
     "projectex.EMCformatMixin",
     "projectexa.EMCformatMixin"
   ],
