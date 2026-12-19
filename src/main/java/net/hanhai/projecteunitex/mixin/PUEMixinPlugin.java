@@ -11,6 +11,8 @@ import java.util.Map;
 import java.util.Set;
 
 public class PUEMixinPlugin implements IMixinConfigPlugin {
+    private static final String PROJECTEX_ID = "projectexpansion";
+    private static final String PROJECTEXA_ID = "projectexa";
     private static final Map<String,Boolean> mods = new HashMap<>();
     @Override
     public void onLoad(String mixinPackage) {
@@ -26,10 +28,10 @@ public class PUEMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.startsWith("net.hanhai.projecteunitex.mixin.projectexa")) {
-            return Boolean.TRUE.equals(mods.get("projectexa"));
-        }else if (mixinClassName.startsWith("net.hanhai.projecteunitex.mixin.projectex")) {
-            return Boolean.TRUE.equals(mods.get("projectex"));
+        if (targetClassName.startsWith("com.wjx.neoforge.projectexa")) {
+            return Boolean.TRUE.equals(mods.get(PROJECTEXA_ID));
+        }else if (targetClassName.startsWith("cool.furry.mc.projectexpansion")) {
+            return Boolean.TRUE.equals(mods.get(PROJECTEX_ID));
         }
 
         return true;
@@ -56,7 +58,7 @@ public class PUEMixinPlugin implements IMixinConfigPlugin {
     }
 
     static {
-        mods.put("projectex",false);
-        mods.put("projectexa",false);
+        mods.put(PROJECTEX_ID,false);
+        mods.put(PROJECTEXA_ID,false);
     }
 }
